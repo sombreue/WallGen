@@ -1,6 +1,7 @@
 # ASCII Wallpaper Generator
 
 ASCII wallpaper generator 
+
 Fun fact: i made this bc i couldn't find any good wallpaper for my portrait monitor.
 ## 1. Preparation
 
