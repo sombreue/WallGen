@@ -1,50 +1,49 @@
 # ASCII Wallpaper Generator
 
-Gerador de wallpaper vertical em arte ASCII, com paleta HEX personalizável.
+ASCII wallpaper generator 
+## 1. Preparation
 
-## 1. Preparação
-
-No Linux Mint, instale as dependências:
+On debian based distros
 
 ```bash
 sudo apt update
 sudo apt install python3 python3-venv fonts-jetbrains-mono
 ```
 
-Entre na pasta do projeto e crie o ambiente virtual:
+get into the project directory and make the digital enviroment:
 
 ```bash
-cd ~/Projetos/ascii-wallpaper
+cd ~/Project/ascii-wallpaper
 python3 -m venv .venv
 source .venv/bin/activate
 pip install Pillow
 ```
 
-## 2. Colocar a imagem
+## 2. Put the image
 
-Copie uma imagem PNG, JPG ou WEBP para a pasta `input/`.
+Copy an PNG, JPG or WEBP image to `input/`.
 
-Se houver mais de uma imagem, o programa perguntará qual deseja usar.
+You can put how many you want
 
-## 3. Gerar
+## 3. Generating
 
-Com o ambiente virtual ativado:
+With the digital enviroment prepared:
 
 ```bash
 python main.py
 ```
 
-O resultado aparecerá em `output/wallpaper.png`.
+The result will be on `output/wallpaper.png`.
 
-## 4. Personalizar
+## 4. Personalization
 
-Abra `main.py` e altere a seção CONFIGURAÇÕES PRINCIPAIS:
+Open `main.py` and change the CONFIGURAÇÕES PRINCIPAIS section:
 
-- `WIDTH` e `HEIGHT`: resolução final.
-- `COLUMNS`: quantidade de caracteres na horizontal.
-- `CONTRAST` e `BRIGHTNESS`: aparência da conversão.
-- `PALETTE`: cores HEX, da mais escura para a mais clara.
-- `BACKGROUND`: cor do fundo.
-- `CHARACTERS`: conjunto de caracteres ASCII.
+- `WIDTH` and `HEIGHT`: resolution variables
+- `COLUMNS`: characters on the horizontal line
+- `CONTRAST` and `BRIGHTNESS`: how it will look.
+- `PALETTE`: HEX codes, the darkest to the brightest.
+- `BACKGROUND`: bg color.
+- `CHARACTERS`: characters used to form the ASCII art.
 
-A paleta inicial usa tons de verde e termina em `#B7F731`.
+The inicial palette use a yellowish green and ends with `#B7F731`.
