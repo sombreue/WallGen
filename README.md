@@ -43,7 +43,7 @@ The result will be on `output/wallpaper.png`.
 
 Open `main.py` and change the MAIN CONFIGURATIONS section:
 
-- `WIDTH` and `HEIGHT`: resolution variables
+- `WIDTH` and `HEIGHT`: resolution variables, put your monitor res, it will fit like a glove. Or use a higher res, idc.
 - `COLUMNS`: characters on the horizontal line
 - `CONTRAST` and `BRIGHTNESS`: how it will look.
 - `PALETTE`: HEX codes, the darkest to the brightest.
