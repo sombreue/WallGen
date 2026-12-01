@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """
 ASCII Wallpaper Generator
-Linux Mint / Python 3 / Pillow
 
-Coloque uma imagem em input/ e execute:
-    python main.py
-
-O resultado será salvo em output/wallpaper.png.
+Read the README.md file, pls. Thank you.
 """
 
 from pathlib import Path
@@ -14,24 +10,24 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 import sys
 
 # ============================================================
-# CONFIGURAÇÕES PRINCIPAIS: edite esta seção quando quiser
+# MAIN CONFIGURATIONS: edit this to your like
 # ============================================================
 
 WIDTH = 1440
 HEIGHT = 2560
 
-# Quantidade de caracteres na horizontal.
-# Mais caracteres = mais detalhes, mas caracteres menores.
+# horizontal characters 
+# more characters, more quality
 COLUMNS = 180
 
-# Ajuste do contraste da imagem antes da conversão.
+# Contrast Configurations
 CONTRAST = 1.35
 
-# Brilho: 1.0 = normal; acima de 1 clareia; abaixo de 1 escurece.
+# brightness below 1.0 darkens it 
 BRIGHTNESS = 1.05
 
-# Paleta personalizada: do tom mais escuro ao mais claro.
-# Você pode adicionar, remover ou trocar cores HEX.
+# Palette 
+# You can remove, add, and change the colors
 PALETTE = [
     "#14220A",
     "#365D12",
@@ -42,30 +38,30 @@ PALETTE = [
 
 BACKGROUND = "#050704"
 
-# Caracteres usados do menos preenchido ao mais preenchido.
-# Não remova o espaço inicial: ele representa áreas escuras.
+# Characters used for filling, from the less thicc to the more thicc
+# the space is needed for representing the dark spaces
 CHARACTERS = " .:-=+*#%@"
 
-# Caminhos do projeto.
+# paths
 ROOT = Path(__file__).resolve().parent
 INPUT_DIR = ROOT / "input"
 OUTPUT_DIR = ROOT / "output"
 OUTPUT_FILE = OUTPUT_DIR / "wallpaper.png"
 
 # ============================================================
-# FUNÇÕES
+# Functions, you dont really need to touch any of these. Really. You look, tho, paranoid gentoo user.
 # ============================================================
 
 
 def hex_to_rgb(value: str) -> tuple[int, int, int]:
     value = value.strip().lstrip("#")
     if len(value) != 6:
-        raise ValueError(f"Cor HEX inválida: {value}")
+        raise ValueError(f"HEX color invalid: {value}")
     return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
 
 
 def interpolate_palette(palette: list[str], amount: float) -> tuple[int, int, int]:
-    """Retorna uma cor interpolada na paleta, para amount entre 0 e 1."""
+    """Returns an interpolate color to the palette, for amount between 0 and 1."""
     colors = [hex_to_rgb(color) for color in palette]
     if len(colors) == 1:
         return colors[0]
@@ -92,24 +88,24 @@ def find_input_image() -> Path:
 
     if not files:
         raise FileNotFoundError(
-            "Nenhuma imagem encontrada em input/. "
-            "Coloque uma imagem PNG, JPG ou WEBP nessa pasta."
+            "It wasn't found any image on input "
+            "Put a PNG, JPG or WEBP on the folder."
         )
 
     if len(files) > 1:
-        print("Mais de uma imagem encontrada:")
+        print("More than one image found:")
         for index, path in enumerate(files, start=1):
             print(f"  {index}. {path.name}")
-        choice = input("Digite o número da imagem que deseja usar: ").strip()
+        choice = input("Type the number of the image ou want to use: ").strip()
         if not choice.isdigit() or not 1 <= int(choice) <= len(files):
-            raise ValueError("Escolha inválida.")
+            raise ValueError("Invalid choice.")
         return files[int(choice) - 1]
 
     return files[0]
 
 
 def load_font(size: int) -> ImageFont.FreeTypeFont:
-    """Procura uma fonte monoespaçada; usa alternativas se necessário."""
+    """Goes after an monoespaced font, if not, an alternative."""
     candidates = [
         "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf",
         "/usr/share/fonts/truetype/jetbrainsmono/JetBrainsMono-Regular.ttf",
@@ -121,13 +117,13 @@ def load_font(size: int) -> ImageFont.FreeTypeFont:
         if Path(candidate).exists():
             return ImageFont.truetype(candidate, size=size)
 
-    # Pillow inclui uma fonte padrão, mas ela não é ideal para ASCII.
-    print("Aviso: fonte monoespaçada não encontrada. Usando fonte padrão.")
+    # Pillow has a default font, but it isn't good for ASCII.
+    print("W: Was not found any monospaced font, using default one.")
     return ImageFont.load_default()
 
 
 def prepare_image(path: Path, columns: int, font: ImageFont.FreeTypeFont) -> Image.Image:
-    """Abre, orienta e ajusta a imagem à proporção da grade ASCII."""
+    """Open and scales the image to the ASCII grid."""
     source = Image.open(path)
     source = ImageOps.exif_transpose(source).convert("RGB")
 
@@ -210,20 +206,20 @@ def main() -> int:
         font_size = max(8, round(HEIGHT / 185))
         font = load_font(font_size)
 
-        print(f"Imagem: {image_path.name}")
-        print("Convertendo para ASCII...")
+        print(f"Image: {image_path.name}")
+        print("Converting to ASCII...")
 
         gray = prepare_image(image_path, COLUMNS, font)
         wallpaper = render_ascii(gray, font)
         wallpaper.save(OUTPUT_FILE, format="PNG", optimize=True)
 
-        print(f"\nConcluído: {OUTPUT_FILE}")
-        print(f"Resolução: {WIDTH} × {HEIGHT}")
-        print(f"Grade ASCII: {COLUMNS} × {gray.height} caracteres")
+        print(f"\nDone: {OUTPUT_FILE}")
+        print(f"Res: {WIDTH} × {HEIGHT}")
+        print(f"ASCII grid: {COLUMNS} × {gray.height} characters")
         return 0
 
     except Exception as error:
-        print(f"\nErro: {error}", file=sys.stderr)
+        print(f"\nError: {error}", file=sys.stderr)
         return 1
 
 
