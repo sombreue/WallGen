@@ -12,10 +12,12 @@ sudo apt update
 sudo apt install python3 python3-venv fonts-jetbrains-mono
 ```
 
-get into the project directory and make the digital enviroment:
+clone the repo and basically done, but
+
+do these commands:
 
 ```bash
-cd ~/Project/ascii-wallpaper
+cd ~/WallGen
 python3 -m venv .venv
 source .venv/bin/activate
 pip install Pillow
@@ -29,7 +31,7 @@ You can put how many you want
 
 ## 3. Generating
 
-With the digital enviroment prepared:
+If everythig was done properly, you can just 
 
 ```bash
 python main.py
@@ -39,7 +41,7 @@ The result will be on `output/wallpaper.png`.
 
 ## 4. Personalization
 
-Open `main.py` and change the CONFIGURAÇÕES PRINCIPAIS section:
+Open `main.py` and change the MAIN CONFIGURATIONS section:
 
 - `WIDTH` and `HEIGHT`: resolution variables
 - `COLUMNS`: characters on the horizontal line
