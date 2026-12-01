@@ -134,7 +134,7 @@ def prepare_image(path: Path, columns: int, font: ImageFont.FreeTypeFont) -> Ima
     rows = max(1, round(HEIGHT / cell_height))
     target_ratio = (columns * cell_width) / (rows * cell_height)
 
-    # Mantém o personagem inteiro dentro da composição, sem cortar.
+    # Keeps the image intact without cropping.
     source_ratio = source.width / source.height
     if source_ratio > target_ratio:
         new_height = HEIGHT
@@ -143,8 +143,8 @@ def prepare_image(path: Path, columns: int, font: ImageFont.FreeTypeFont) -> Ima
         new_width = WIDTH
         new_height = round(new_width / source_ratio)
 
-    # A imagem é reduzida para a proporção da grade ASCII.
-    # O enquadramento final usa contain para não cortar o personagem.
+    # the image is reduced to the ASCII grid scale.
+    # the final result uses contain to avoid cropping the image.
     resized = ImageOps.contain(source, (columns, rows), method=Image.Resampling.LANCZOS)
     canvas = Image.new("L", (columns, rows), color=0)
     gray = ImageOps.grayscale(resized)
@@ -164,7 +164,7 @@ def render_ascii(gray_image: Image.Image, font: ImageFont.FreeTypeFont) -> Image
     rows = gray_image.height
     columns = gray_image.width
 
-    # Ajusta a fonte para ocupar exatamente o tamanho final solicitado.
+    # Makes the font fit how it needs to.
     output = Image.new("RGB", (WIDTH, HEIGHT), hex_to_rgb(BACKGROUND))
     draw = ImageDraw.Draw(output)
 
@@ -179,7 +179,7 @@ def render_ascii(gray_image: Image.Image, font: ImageFont.FreeTypeFont) -> Image
     for y in range(rows):
         for x in range(columns):
             brightness = gray_image.getpixel((x, y)) / 255.0
-            # Corrige contraste e brilho sem depender de bibliotecas externas.
+            # Fixes the contrast and the brightness without external libraries.
             brightness = max(0.0, min(1.0, (brightness - 0.5) * CONTRAST + 0.5))
             brightness = max(0.0, min(1.0, brightness * BRIGHTNESS))
 
